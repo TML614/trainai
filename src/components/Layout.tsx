@@ -1,8 +1,8 @@
 import React from 'react';
 import { 
   LayoutDashboard, PlayCircle, Settings, LogOut, Menu, X, Download, Calendar, 
-  HelpCircle, Moon, Sun, User, Activity, Zap, ShieldAlert, Eye, Target, 
-  Users, DollarSign, UserPlus, Shield
+  HelpCircle, Moon, Sun, User, BarChart2, DollarSign,
+  Users, Shield, Tv2
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { AppState } from '../App';
@@ -29,7 +29,6 @@ export default function Layout({
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
 
   useEffect(() => {
-    // Simulate PWA install prompt logic
     const hasPrompted = localStorage.getItem('hasPromptedInstall');
     if (!hasPrompted) {
       setTimeout(() => setShowInstallPrompt(true), 3000);
@@ -50,7 +49,6 @@ export default function Layout({
   const handleInstall = () => {
     setShowInstallPrompt(false);
     localStorage.setItem('hasPromptedInstall', 'true');
-    // Actual PWA install logic would go here
   };
 
   const sidebarGroups = [
@@ -59,47 +57,42 @@ export default function Layout({
       show: true,
       items: [
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, show: true },
-        { id: 'training', label: 'Training Portal', icon: PlayCircle, show: true },
-        { id: 'booking', label: 'Booking', icon: Calendar, show: role === 'company_admin' },
-        { id: 'onboarding', label: 'Onboarding', icon: UserPlus, show: role === 'company_admin' },
+        { id: 'training', label: 'Video Library', icon: PlayCircle, show: true },
+        { id: 'booking', label: 'Schedule Session', icon: Calendar, show: role === 'company_admin' },
         { id: 'funding', label: 'Funding', icon: DollarSign, show: role === 'company_admin' },
-        { id: 'users', label: 'Users & Teams', icon: Users, show: role === 'company_admin' },
+        { id: 'users', label: 'Team Members', icon: Users, show: role === 'company_admin' },
         { id: 'admin', label: 'Admin Portal', icon: Shield, show: role === 'internal_admin' },
       ]
     },
     {
-      title: 'REMi Terminal',
+      title: 'Analytics',
       show: role === 'company_admin' || role === 'internal_admin',
       items: [
-        { id: 'remi', label: 'Overview', icon: Activity, show: true },
-        { id: 'remi-signals', label: 'Signals', icon: Zap, show: true },
-        { id: 'remi-alerts', label: 'Alerts', icon: ShieldAlert, show: true },
-        { id: 'remi-coaching', label: 'Coaching', icon: PlayCircle, show: true },
-        { id: 'remi-watchlists', label: 'Watchlists', icon: Eye, show: true },
-        { id: 'remi-insights', label: 'Insights', icon: Target, show: true },
+        { id: 'remi', label: 'Progress Reports', icon: BarChart2, show: true },
+        { id: 'remi-insights', label: 'Engagement Insights', icon: BarChart2, show: true },
       ]
     }
   ];
 
   const mobileNavItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'remi', label: 'REMi', icon: Activity },
-    { id: 'training', label: 'Training', icon: PlayCircle },
-    { id: 'booking', label: 'Booking', icon: Calendar },
+    { id: 'training', label: 'Library', icon: PlayCircle },
+    { id: 'booking', label: 'Schedule', icon: Calendar },
+    { id: 'users', label: 'Team', icon: Users },
     { id: 'settings', label: 'Support', icon: HelpCircle },
   ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex transition-colors duration-200 pb-16 md:pb-0">
       
-      {/* Desktop Sidebar (Premium Dark Mode) */}
+      {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-[#0a0a0a] border-r border-white/10 sticky top-0 h-screen z-30 flex-shrink-0">
         <div className="h-16 flex items-center px-6 border-b border-white/10">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate('dashboard')}>
             <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <span className="text-white font-bold text-xl">A</span>
+              <Tv2 className="w-4 h-4 text-white" />
             </div>
-            <span className="font-semibold text-lg tracking-tight text-white">AI Workforce</span>
+            <span className="font-semibold text-lg tracking-tight text-white">TrainAI</span>
           </div>
         </div>
         
@@ -111,7 +104,7 @@ export default function Layout({
               </h3>
               <nav className="space-y-1">
                 {group.items.filter(item => item.show).map(item => {
-                  const isActive = currentView === item.id || (currentView === 'remi' && item.id.startsWith('remi-'));
+                  const isActive = currentView === item.id || (item.id === 'remi' && currentView.toString().startsWith('remi'));
                   return (
                     <button
                       key={item.id}
@@ -178,9 +171,9 @@ export default function Layout({
         <div className="md:hidden h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 sticky top-0 z-30">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate('dashboard')}>
             <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">A</span>
+              <Tv2 className="w-4 h-4 text-white" />
             </div>
-            <span className="font-semibold text-xl tracking-tight dark:text-white">AI Workforce</span>
+            <span className="font-semibold text-xl tracking-tight dark:text-white">TrainAI</span>
           </div>
           <div className="flex items-center gap-2">
             {onToggleTheme && (
@@ -253,7 +246,7 @@ export default function Layout({
                   <Download className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-slate-900 dark:text-white text-sm">Install App</h3>
+                  <h3 className="font-semibold text-slate-900 dark:text-white text-sm">Install TrainAI App</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Add to your home screen for faster access to your training portal.</p>
                   <div className="flex gap-2 mt-3">
                     <button onClick={handleInstall} className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-medium rounded-lg hover:bg-indigo-700">Install</button>

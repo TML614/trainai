@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, PlayCircle, ShieldCheck, Zap, Building2, Users, Sun, Moon } from 'lucide-react';
+import { ArrowRight, CheckCircle2, PlayCircle, ShieldCheck, Video, Building2, Users, Sun, Moon, Tv2, Bot, BadgeCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import TrustSection from './TrustSection';
 
@@ -32,9 +32,9 @@ export default function LandingPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">A</span>
+              <Tv2 className="w-4 h-4 text-white" />
             </div>
-            <span className="font-semibold text-xl tracking-tight dark:text-white">AI Workforce</span>
+            <span className="font-semibold text-xl tracking-tight dark:text-white">TrainAI</span>
           </div>
           <div className="flex items-center gap-4">
             <button
@@ -75,13 +75,14 @@ export default function LandingPage({
             State Funding Approved Provider
           </div>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Train Your Team in AI — <br className="hidden md:block" />
+            Train Your Team in AI —{' '}
+            <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">
-              Get Reimbursed or Pay Your Way
+              Same Energy. Every Time.
             </span>
           </h1>
           <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Equip your workforce with the AI skills they need to automate workflows, reduce costs, and drive revenue. Fully compliant with state workforce funding programs.
+            AI-powered training videos delivered by a consistent, enthusiastic AI instructor — available 24/7. No sick days, no turnover, no drop in quality. Fully compliant with state workforce funding programs.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -110,8 +111,8 @@ export default function LandingPage({
           className="max-w-2xl mx-auto mt-16 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden"
         >
           <div className="bg-slate-50 dark:bg-slate-800/50 p-6 border-b border-slate-100 dark:border-slate-800">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">See your potential AI ROI instantly</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Tell us a bit about your company to see what AI can do for you.</p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">See your AI training plan instantly</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Tell us about your company to see which AI training modules fit your team.</p>
             
             <form onSubmit={handlePreviewSubmit} className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1 relative">
@@ -150,7 +151,7 @@ export default function LandingPage({
                 type="submit"
                 className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-medium hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors whitespace-nowrap"
               >
-                Calculate
+                Show Plan
               </button>
             </form>
           </div>
@@ -163,17 +164,21 @@ export default function LandingPage({
             >
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Zap className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <Bot className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-semibold text-slate-900 dark:text-white mb-1">Estimated Impact for {previewIndustry}</h4>
+                  <h4 className="font-semibold text-slate-900 dark:text-white mb-1">Recommended Training Modules for {previewIndustry}</h4>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-                    Based on companies your size, AI training typically unlocks <strong className="dark:text-slate-300">20-40 hours of weekly time savings</strong>.
+                    Based on companies your size, we recommend starting with these AI skills to unlock <strong className="dark:text-slate-300">20-40 hours of weekly time savings</strong>.
                   </p>
                   <div className="space-y-2 mb-4">
                     <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                      <span>Top workflow: {previewIndustry === 'Legal' ? 'Automated Document Review' : previewIndustry === 'Healthcare' ? 'AI Medical Scribes' : 'Automated Client Follow-ups'}</span>
+                      <span>Top module: {previewIndustry === 'Legal' ? 'AI Document Review & Drafting' : previewIndustry === 'Healthcare' ? 'AI Medical Scribing & Documentation' : previewIndustry === 'Real Estate' ? 'AI Lead Response & Listing Copy' : 'AI Workflow Automation Fundamentals'}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                      <span>Delivered via AI twin video — consistent, on-demand, 24/7</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -200,25 +205,25 @@ export default function LandingPage({
           className="grid md:grid-cols-3 gap-8 mt-24 text-left"
         >
           <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+            <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-4">
+              <Video className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2 dark:text-white">AI Twin Instructors</h3>
+            <p className="text-slate-600 dark:text-slate-400">Every lesson is delivered by a consistent AI video instructor — same energy, same clarity, same enthusiasm — whether it's 9am or 2am.</p>
+          </div>
+          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
             <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-4">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-semibold mb-2 dark:text-white">State Funding Engine</h3>
-            <p className="text-slate-600 dark:text-slate-400">We automatically check your eligibility for state programs like Ohio TechCred and handle the compliance paperwork.</p>
-          </div>
-          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-            <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-4">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2 dark:text-white">Flexible Pricing</h3>
-            <p className="text-slate-600 dark:text-slate-400">No funding? No problem. Choose from upfront payments, flexible payment plans, or subscription access.</p>
+            <p className="text-slate-600 dark:text-slate-400">We automatically check your eligibility for state programs like Ohio TechCred and handle the compliance paperwork for reimbursement.</p>
           </div>
           <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
             <div className="w-12 h-12 bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 rounded-xl flex items-center justify-center mb-4">
-              <PlayCircle className="w-6 h-6" />
+              <BadgeCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-semibold mb-2 dark:text-white">Ongoing AI Training</h3>
-            <p className="text-slate-600 dark:text-slate-400">Access our Peloton-style portal for continuous learning, live sessions, and an on-demand AI video library.</p>
+            <h3 className="text-xl font-semibold mb-2 dark:text-white">Track & Prove ROI</h3>
+            <p className="text-slate-600 dark:text-slate-400">Completion tracking, comprehension quizzes, and an analytics dashboard give managers the data they need to prove training impact.</p>
           </div>
         </motion.div>
 
@@ -231,7 +236,7 @@ export default function LandingPage({
           <TrustSection />
         </motion.div>
 
-        {/* Trust Section */}
+        {/* Social Proof */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -257,7 +262,7 @@ export default function LandingPage({
                 <div className="flex gap-1 text-amber-400 mb-3">
                   {[1,2,3,4,5].map(i => <svg key={i} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
                 </div>
-                <p className="text-lg md:text-xl text-slate-700 dark:text-slate-300 italic mb-4">"The training paid for itself in the first month. Our team automated 15 hours of manual reporting per week, and the state funding covered 100% of the cost. The ongoing portal keeps our skills sharp."</p>
+                <p className="text-lg md:text-xl text-slate-700 dark:text-slate-300 italic mb-4">"The AI training videos are so consistent — it doesn't matter who's on shift, every employee learns the same way. We cut onboarding time in half and the state funding covered our entire first cohort."</p>
                 <p className="font-semibold text-slate-900 dark:text-white">Michael Chang</p>
                 <p className="text-sm text-slate-500 dark:text-slate-400">COO, Nexus Industries</p>
               </div>

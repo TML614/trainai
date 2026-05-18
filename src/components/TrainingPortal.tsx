@@ -1,20 +1,121 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { PlayCircle, Clock, Search, Filter, MessageSquare, Star, TrendingUp, Users, Award, BookOpen, ArrowLeft, CheckCircle2, Download, LayoutDashboard, UploadCloud, Lock } from 'lucide-react';
+import { PlayCircle, Clock, Search, Filter, Star, TrendingUp, Users, Award, BookOpen, ArrowLeft, CheckCircle2, Lock, Video, Bot, Zap, BarChart2, FileText } from 'lucide-react';
 import Layout from './Layout';
 import { AppState } from '../App';
 import { cn } from '../lib/utils';
 
-const CATEGORIES = ['All', 'Beginner', 'Automation', 'Sales AI', 'Marketing AI', 'Live Replays'];
+const CATEGORIES = ['All', 'Foundations', 'Automation', 'Sales & Marketing', 'Operations', 'Industry-Specific', 'Live Replays'];
 
 const VIDEOS = [
-  { id: 1, title: 'ChatGPT for Daily Workflows', instructor: 'Sarah Jenkins', duration: '45 min', category: 'Beginner', rating: 4.9, image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800' },
-  { id: 2, title: 'Building Zapier Automations', instructor: 'Mike Chen', duration: '60 min', category: 'Automation', rating: 4.8, image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800', requires: 1 },
-  { id: 3, title: 'AI-Powered Sales Outreach', instructor: 'David Ross', duration: '30 min', category: 'Sales AI', rating: 4.7, image: 'https://images.unsplash.com/photo-1552581234-26160f608093?auto=format&fit=crop&q=80&w=800', requires: 1 },
-  { id: 4, title: 'Content Creation with Claude', instructor: 'Emily White', duration: '40 min', category: 'Marketing AI', rating: 4.9, image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&q=80&w=800' },
-  { id: 5, title: 'Live Q&A: Prompt Engineering', instructor: 'Sarah Jenkins', duration: '55 min', category: 'Live Replays', rating: 4.6, image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800' },
-  { id: 6, title: 'Advanced Data Extraction', instructor: 'Mike Chen', duration: '75 min', category: 'Automation', rating: 4.9, image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800', requires: 2 },
+  { 
+    id: 1, 
+    title: 'AI Foundations: ChatGPT for Daily Work', 
+    instructor: 'TrainAI Studio', 
+    duration: '32 min', 
+    category: 'Foundations', 
+    rating: 4.9, 
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800',
+    description: 'Learn the core concepts of working with AI tools. Covers prompt engineering basics, use cases, and how to integrate AI into your daily workflow.',
+    modules: 4,
+    level: 'Beginner'
+  },
+  { 
+    id: 2, 
+    title: 'Automating Repetitive Tasks with AI', 
+    instructor: 'TrainAI Studio', 
+    duration: '48 min', 
+    category: 'Automation', 
+    rating: 4.8, 
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800', 
+    requires: 1,
+    description: 'Build your first automated workflow using AI tools. Covers Zapier + AI integrations, document processing, and email automation.',
+    modules: 5,
+    level: 'Intermediate'
+  },
+  { 
+    id: 3, 
+    title: 'AI-Powered Sales Outreach at Scale', 
+    instructor: 'TrainAI Studio', 
+    duration: '28 min', 
+    category: 'Sales & Marketing', 
+    rating: 4.7, 
+    image: 'https://images.unsplash.com/photo-1552581234-26160f608093?auto=format&fit=crop&q=80&w=800', 
+    requires: 1,
+    description: 'Personalize outreach at scale using AI. Covers lead research automation, email personalization, and follow-up sequences.',
+    modules: 3,
+    level: 'Intermediate'
+  },
+  { 
+    id: 4, 
+    title: 'Content Creation & Marketing with AI', 
+    instructor: 'TrainAI Studio', 
+    duration: '40 min', 
+    category: 'Sales & Marketing', 
+    rating: 4.9, 
+    image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&q=80&w=800',
+    description: 'Create high-quality content 10x faster using Claude and ChatGPT. Blog posts, social media, email newsletters, and ad copy.',
+    modules: 4,
+    level: 'Beginner'
+  },
+  { 
+    id: 5, 
+    title: 'AI for Operations & Reporting', 
+    instructor: 'TrainAI Studio', 
+    duration: '36 min', 
+    category: 'Operations', 
+    rating: 4.8, 
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800',
+    description: 'Automate your reporting pipeline using AI. Covers data analysis, summary generation, and dashboard creation from raw data.',
+    modules: 4,
+    level: 'Intermediate'
+  },
+  { 
+    id: 6, 
+    title: 'AI for Legal & Professional Services', 
+    instructor: 'TrainAI Studio', 
+    duration: '44 min', 
+    category: 'Industry-Specific', 
+    rating: 4.9, 
+    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=800', 
+    requires: 1,
+    description: 'Purpose-built for legal teams. Document review, contract summarization, client intake automation, and research acceleration.',
+    modules: 5,
+    level: 'Advanced'
+  },
+  { 
+    id: 7, 
+    title: 'AI for Healthcare & Medical Teams', 
+    instructor: 'TrainAI Studio', 
+    duration: '38 min', 
+    category: 'Industry-Specific', 
+    rating: 4.8, 
+    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800',
+    requires: 1,
+    description: 'HIPAA-conscious AI workflows for healthcare. Covers ambient scribing, patient communication, and claim documentation.',
+    modules: 4,
+    level: 'Advanced'
+  },
+  { 
+    id: 8, 
+    title: 'Live Q&A: Advanced Prompt Engineering', 
+    instructor: 'TrainAI Studio', 
+    duration: '55 min', 
+    category: 'Live Replays', 
+    rating: 4.6, 
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800',
+    description: 'Replay of our monthly live Q&A session. Real questions from real teams, answered with practical, actionable prompt strategies.',
+    modules: 1,
+    level: 'All Levels'
+  },
 ];
+
+const levelColors: Record<string, string> = {
+  'Beginner': 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  'Intermediate': 'bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400',
+  'Advanced': 'bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400',
+  'All Levels': 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
+};
 
 export default function TrainingPortal({ onNavigate, role = 'company_admin', theme, onToggleTheme }: { onNavigate: (view: AppState['view']) => void, role?: AppState['role'], theme?: AppState['theme'], onToggleTheme?: () => void }) {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -23,6 +124,7 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
   const [completedVideos, setCompletedVideos] = useState<number[]>([]);
   const [videoProgress, setVideoProgress] = useState<Record<number, number>>({});
   const [isPlaying, setIsPlaying] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   React.useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -34,16 +136,18 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
             setIsPlaying(false);
             return prev;
           }
-          return { ...prev, [selectedVideo.id]: currentProgress + 10 };
+          return { ...prev, [selectedVideo.id]: currentProgress + 5 };
         });
       }, 1000);
     }
     return () => clearInterval(interval);
   }, [isPlaying, selectedVideo, isCompleted]);
 
-  const filteredVideos = activeCategory === 'All' 
-    ? VIDEOS 
-    : VIDEOS.filter(v => v.category === activeCategory);
+  const filteredVideos = VIDEOS.filter(v => {
+    const matchesCategory = activeCategory === 'All' || v.category === activeCategory;
+    const matchesSearch = !searchQuery || v.title.toLowerCase().includes(searchQuery.toLowerCase()) || v.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   const handleComplete = () => {
     setIsCompleted(true);
@@ -52,12 +156,6 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
       setVideoProgress(prev => ({ ...prev, [selectedVideo.id]: 100 }));
     }
     setIsPlaying(false);
-  };
-
-  const handleReturnToDashboard = () => {
-    setIsCompleted(false);
-    setSelectedVideo(null);
-    onNavigate('dashboard');
   };
 
   const handleReturnToPortal = () => {
@@ -79,35 +177,26 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                Training Completed!
+                Module Completed!
               </h2>
               <p className="text-slate-600 dark:text-slate-400 mb-8">
-                Great job finishing "{selectedVideo.title}". Your progress has been saved.
+                Great work finishing "{selectedVideo.title}". Your progress has been recorded.
               </p>
               
               <div className="space-y-4 max-w-sm mx-auto">
                 <button
-                  onClick={() => {
-                    const btn = document.activeElement as HTMLButtonElement;
-                    const originalText = btn.innerText;
-                    btn.innerText = 'Installing...';
-                    setTimeout(() => {
-                      btn.innerText = 'Installed!';
-                      btn.classList.replace('bg-indigo-600', 'bg-emerald-600');
-                      btn.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-700');
-                    }, 1500);
-                  }}
+                  onClick={handleReturnToPortal}
                   className="w-full flex items-center justify-center gap-2 bg-indigo-600 text-white px-6 py-4 rounded-xl font-medium hover:bg-indigo-700 transition-colors shadow-sm"
                 >
-                  <Download className="w-5 h-5" />
-                  Install App for Daily Learning
+                  <PlayCircle className="w-5 h-5" />
+                  Continue Learning
                 </button>
                 <button
-                  onClick={handleReturnToPortal}
+                  onClick={() => onNavigate('dashboard')}
                   className="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-6 py-4 rounded-xl font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                 >
                   <ArrowLeft className="w-5 h-5" />
-                  Return to Training Portal
+                  Back to Dashboard
                 </button>
               </div>
             </motion.div>
@@ -124,12 +213,19 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
             className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Training Portal
+            Back to Video Library
           </button>
           
           <div className="bg-slate-900 rounded-3xl overflow-hidden shadow-xl mb-8">
             <div className="aspect-video relative bg-black flex items-center justify-center">
-              <img src={selectedVideo.image} alt={selectedVideo.title} className="absolute inset-0 w-full h-full object-cover opacity-50" />
+              <img src={selectedVideo.image} alt={selectedVideo.title} className="absolute inset-0 w-full h-full object-cover opacity-40" />
+              
+              {/* AI Twin Instructor Badge */}
+              <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur-sm rounded-full px-3 py-1.5">
+                <Bot className="w-4 h-4 text-indigo-400" />
+                <span className="text-xs font-medium text-white">AI Instructor</span>
+              </div>
+
               <div className="absolute inset-0 flex items-center justify-center">
                 <button onClick={(e) => {
                   const btn = e.currentTarget;
@@ -138,13 +234,15 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
                   setIsPlaying(!isPlaying);
                 }} className="w-20 h-20 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center transition-all hover:scale-105">
                   {isPlaying ? (
-                    <div className="w-6 h-6 border-l-4 border-r-4 border-white h-8" />
+                    <div className="flex gap-1.5">
+                      <div className="w-3 h-8 bg-white rounded-sm" />
+                      <div className="w-3 h-8 bg-white rounded-sm" />
+                    </div>
                   ) : (
                     <PlayCircle className="w-10 h-10 text-white ml-1" />
                   )}
                 </button>
               </div>
-              {/* Simulated Progress Bar */}
               <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/20">
                 <div 
                   className="h-full bg-indigo-500 transition-all duration-1000 ease-linear" 
@@ -156,15 +254,18 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
               <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-wider">
-                      {selectedVideo.category}
+                    <span className={cn("px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider", levelColors[selectedVideo.level] || levelColors['All Levels'])}>
+                      {selectedVideo.level}
                     </span>
                     <span className="flex items-center gap-1 text-sm font-medium text-slate-400">
                       <Clock className="w-4 h-4" /> {selectedVideo.duration}
                     </span>
+                    <span className="flex items-center gap-1 text-sm font-medium text-slate-400">
+                      <BookOpen className="w-4 h-4" /> {selectedVideo.modules} modules
+                    </span>
                   </div>
                   <h1 className="text-3xl font-bold text-white mb-2">{selectedVideo.title}</h1>
-                  <p className="text-slate-400 text-lg">Instructor: {selectedVideo.instructor}</p>
+                  <p className="text-slate-400">{selectedVideo.description}</p>
                 </div>
                 <button 
                   onClick={handleComplete}
@@ -178,16 +279,14 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
               <div className="mt-8 bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
                 <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
                   <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                  Personalized Onboarding Checklist
+                  Learning Checklist
                 </h3>
-                <p className="text-slate-400 mb-6">Complete these steps to master {selectedVideo.title}:</p>
-                
                 <div className="space-y-4">
                   {[
-                    { title: 'Watch the full training video', desc: 'Understand the core concepts and workflows.', completed: (videoProgress[selectedVideo.id] || 0) >= 90 },
-                    { title: 'Download the companion workbook', desc: 'Access templates and cheat sheets.', completed: false },
-                    { title: 'Complete the interactive quiz', desc: 'Test your knowledge on the material.', completed: false },
-                    { title: 'Apply the workflow to a real task', desc: 'Use the AI tool in your daily work.', completed: false },
+                    { title: 'Watch the full training video', desc: 'Your AI instructor covers every concept clearly — no prior experience needed.', completed: (videoProgress[selectedVideo.id] || 0) >= 90 },
+                    { title: 'Download the companion workbook', desc: 'Templates and cheat sheets to apply what you learn immediately.', completed: false },
+                    { title: 'Complete the comprehension quiz', desc: 'A short quiz to confirm understanding and log your completion for compliance.', completed: false },
+                    { title: 'Apply one workflow this week', desc: 'Use the AI tool in a real task and log your time saved.', completed: false },
                   ].map((task, idx) => (
                     <div key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-slate-800 border border-slate-700 hover:border-slate-600 transition-colors">
                       <div className={cn(
@@ -215,8 +314,8 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
     <Layout currentView="training" onNavigate={onNavigate} role={role} theme={theme} onToggleTheme={onToggleTheme}>
       <div className="max-w-7xl mx-auto space-y-8">
         
-        {/* Header & Search */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-2">
           <div>
             <button 
               onClick={() => onNavigate('dashboard')}
@@ -226,321 +325,185 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
               Back to Dashboard
             </button>
             <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
-              {role === 'trainer' ? 'Instructor Portal' : role === 'internal_admin' ? 'Content Management' : 'Training Portal'}
+              {role === 'internal_admin' ? 'Content Library' : 'AI Training Library'}
             </h1>
             <p className="text-slate-500 dark:text-slate-400">
-              {role === 'trainer' ? 'Manage your courses, live sessions, and student engagement.' : role === 'internal_admin' ? 'Manage global training library and instructor assignments.' : 'Master AI workflows with our on-demand library and live sessions.'}
+              {role === 'internal_admin' 
+                ? 'Manage and publish AI training modules for your customer base.' 
+                : 'On-demand AI training modules delivered by your AI instructor — learn at your own pace, 24/7.'}
             </p>
           </div>
           
-          <div className="flex items-center gap-4 mt-8 md:mt-10">
+          <div className="flex items-center gap-3 mt-8 md:mt-10">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
               <input 
                 type="text" 
-                placeholder={role === 'trainer' ? "Search my courses..." : role === 'internal_admin' ? "Search all content..." : "Search classes..."}
+                placeholder="Search modules..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64 text-sm"
               />
             </div>
-            <button onClick={(e) => {
-              const btn = e.currentTarget;
-              btn.classList.toggle('bg-slate-100');
-              btn.classList.toggle('dark:bg-slate-800');
-            }} className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors">
-              <Filter className="w-4 h-4" />
-              <span className="hidden sm:inline">Filters</span>
-            </button>
           </div>
         </div>
 
-        {role === 'trainer' ? (
-          <>
-            {/* Trainer Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                  <Users className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">1,240</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Students</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                  <Star className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">4.9</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Avg Rating</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
-                  <PlayCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">18</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Courses</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">42</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Unread Q&A</div>
-                </div>
-              </div>
+        {/* Stats Bar */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
+              <TrendingUp className="w-6 h-6" />
             </div>
-
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">My Courses</h2>
-              <button onClick={(e) => {
-                const btn = e.currentTarget;
-                const originalText = btn.innerText;
-                btn.innerText = 'Creating...';
-                setTimeout(() => btn.innerText = originalText, 1000);
-              }} className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-colors">
-                + Create New Course
-              </button>
-            </div>
-          </>
-        ) : role === 'internal_admin' ? (
-          <>
-            {/* Internal Admin Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                  <PlayCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">245</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Courses</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                  <Users className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">48</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Instructors</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
-                  <TrendingUp className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">12k</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Monthly Views</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                  <Star className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">4.8</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Global Rating</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Content Library</h2>
-              <button onClick={(e) => {
-                const btn = e.currentTarget;
-                const originalText = btn.innerText;
-                btn.innerText = 'Uploading...';
-                setTimeout(() => btn.innerText = originalText, 1000);
-              }} className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-colors">
-                <UploadCloud className="w-4 h-4 inline mr-2" /> Upload Content
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            {/* Peloton-style Stats Bar */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
-                  <TrendingUp className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">12</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Day Streak</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                  <PlayCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">24</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Classes Taken</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                  <Award className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">5</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Badges Earned</div>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                  {role === 'team_member' ? <BookOpen className="w-6 h-6" /> : <Users className="w-6 h-6" />}
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">
-                    {role === 'team_member' ? '3' : '8/10'}
-                  </div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    {role === 'team_member' ? 'Courses Active' : 'Team Active'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Categories */}
-            <div className="flex overflow-x-auto pb-4 gap-2 scrollbar-hide">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={cn(
-                    "px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all",
-                    activeCategory === cat 
-                      ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm" 
-                      : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600"
-                  )}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-
-        {/* Featured / Live Now */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative rounded-3xl overflow-hidden bg-slate-900 text-white mb-12">
-          <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=2000" alt="Live Session" className="w-full h-full object-cover opacity-30" />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent" />
-          </div>
-          <div className="relative p-8 md:p-12 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold uppercase tracking-wider mb-4 border border-rose-500/30">
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-              Live Now
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Weekly AI Implementation Workshop</h2>
-            <p className="text-slate-300 mb-8 text-lg">Join Sarah Jenkins for a live walkthrough of building custom GPTs for your sales team. Bring your questions!</p>
-            
-            <div className="flex flex-wrap items-center gap-4">
-              <button onClick={(e) => {
-                const btn = e.currentTarget;
-                const originalText = btn.innerText;
-                btn.innerText = 'Joining...';
-                setTimeout(() => btn.innerText = originalText, 1000);
-              }} className="flex items-center gap-2 bg-indigo-600 text-white px-8 py-3 rounded-full font-medium hover:bg-indigo-700 transition-colors shadow-sm">
-                <PlayCircle className="w-5 h-5" />
-                Join Session
-              </button>
-              <button onClick={(e) => {
-                const btn = e.currentTarget;
-                const originalText = btn.innerText;
-                btn.innerText = 'Connecting...';
-                setTimeout(() => btn.innerText = originalText, 1000);
-              }} className="flex items-center gap-2 bg-white/10 text-white px-6 py-3 rounded-full font-medium hover:bg-white/20 transition-colors backdrop-blur-sm">
-                <MessageSquare className="w-5 h-5" />
-                Ask a Coach
-              </button>
+            <div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">{completedVideos.length > 0 ? completedVideos.length * 7 : 0}</div>
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Day Streak</div>
             </div>
           </div>
-        </motion.div>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <Video className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">{completedVideos.length}</div>
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completed</div>
+            </div>
+          </div>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <Award className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">{Math.floor(completedVideos.length / 2)}</div>
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Badges Earned</div>
+            </div>
+          </div>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
+              <BookOpen className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">{VIDEOS.length - completedVideos.length}</div>
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Remaining</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Category Filter */}
+        <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar">
+          {CATEGORIES.map(cat => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors flex-shrink-0",
+                activeCategory === cat 
+                  ? "bg-indigo-600 text-white" 
+                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+              )}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* AI Twin Banner */}
+        <div className="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <Bot className="w-6 h-6 text-white" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-white font-semibold text-lg mb-1">All modules delivered by your AI Instructor</h3>
+            <p className="text-indigo-200 text-sm">Every video is produced using AI twin technology — consistent energy, clear delivery, and the same enthusiasm whether it's your first employee or your hundredth watching.</p>
+          </div>
+          <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-2 flex-shrink-0">
+            <Zap className="w-4 h-4 text-yellow-300" />
+            <span className="text-white text-sm font-medium">24/7 Available</span>
+          </div>
+        </div>
 
         {/* Video Grid */}
         <div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6">{activeCategory === 'All' ? 'Recommended for You' : activeCategory}</h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredVideos.map((video, i) => {
-              const isLocked = video.requires && !completedVideos.includes(video.requires);
-              return (
-              <motion.div 
-                key={video.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className={cn("group", isLocked ? "opacity-75 cursor-not-allowed" : "cursor-pointer")}
-                onClick={() => !isLocked && setSelectedVideo(video)}
-              >
-                <div className="relative aspect-video rounded-2xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
-                  <img src={video.image} alt={video.title} className={cn("w-full h-full object-cover transition-transform duration-500", !isLocked && "group-hover:scale-105", isLocked && "grayscale")} />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                  <div className="absolute bottom-3 right-3 px-2 py-1 rounded-md bg-black/70 text-white text-xs font-medium backdrop-blur-sm">
-                    {video.duration}
-                  </div>
-                  {videoProgress[video.id] > 0 && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/30">
-                      <div 
-                        className="h-full bg-indigo-500" 
-                        style={{ width: `${videoProgress[video.id]}%` }} 
-                      />
-                    </div>
-                  )}
-                  {completedVideos.includes(video.id) && (
-                    <div className="absolute top-3 right-3 w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center shadow-lg">
-                      <CheckCircle2 className="w-4 h-4 text-white" />
-                    </div>
-                  )}
-                  {isLocked ? (
-                    <div className="absolute inset-0 bg-slate-900/60 flex items-center justify-center backdrop-blur-sm">
-                      <div className="bg-slate-900/80 text-white px-4 py-2 rounded-full flex items-center gap-2 text-sm font-medium">
-                        <Lock className="w-4 h-4" />
-                        Locked
+          {filteredVideos.length === 0 ? (
+            <div className="text-center py-16 text-slate-500 dark:text-slate-400">
+              <Search className="w-10 h-10 mx-auto mb-4 opacity-40" />
+              <p className="font-medium">No modules found for "{searchQuery}"</p>
+              <p className="text-sm mt-1">Try a different search term or category</p>
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filteredVideos.map((video) => {
+                const isLocked = video.requires && !completedVideos.includes(video.requires);
+                const isCompleted = completedVideos.includes(video.id);
+                const progress = videoProgress[video.id] || 0;
+
+                return (
+                  <motion.div
+                    key={video.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={cn(
+                      "bg-white dark:bg-slate-900 rounded-2xl border overflow-hidden transition-all group",
+                      isLocked 
+                        ? "border-slate-100 dark:border-slate-800 opacity-75" 
+                        : "border-slate-100 dark:border-slate-800 hover:border-indigo-100 dark:hover:border-indigo-500/30 hover:shadow-md cursor-pointer"
+                    )}
+                    onClick={() => !isLocked && setSelectedVideo(video)}
+                  >
+                    <div className="aspect-video relative overflow-hidden bg-slate-100 dark:bg-slate-800">
+                      <img src={video.image} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <div className={cn(
+                        "absolute inset-0 flex items-center justify-center",
+                        isLocked ? "bg-black/50" : "bg-black/20 group-hover:bg-black/10 transition-colors"
+                      )}>
+                        {isLocked ? (
+                          <div className="flex flex-col items-center gap-2">
+                            <Lock className="w-8 h-8 text-white/80" />
+                            <span className="text-xs text-white/70 font-medium">Complete previous module first</span>
+                          </div>
+                        ) : (
+                          <PlayCircle className="w-12 h-12 text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all" />
+                        )}
+                      </div>
+                      {isCompleted && (
+                        <div className="absolute top-2 right-2 w-7 h-7 bg-emerald-500 rounded-full flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4 text-white" />
+                        </div>
+                      )}
+                      {/* AI Instructor Badge */}
+                      <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-black/60 backdrop-blur-sm rounded-full px-2 py-0.5">
+                        <Bot className="w-3 h-3 text-indigo-400" />
+                        <span className="text-[10px] text-white font-medium">AI Instructor</span>
                       </div>
                     </div>
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                        <PlayCircle className="w-6 h-6 text-indigo-600 ml-1" />
+                    <div className="p-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className={cn("px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider", levelColors[video.level] || levelColors['All Levels'])}>
+                          {video.level}
+                        </span>
                       </div>
+                      <h3 className="font-semibold text-slate-900 dark:text-white mb-1 leading-snug line-clamp-2">{video.title}</h3>
+                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mt-2">
+                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{video.duration}</span>
+                        <span className="flex items-center gap-1"><Star className="w-3 h-3 text-amber-400" />{video.rating}</span>
+                        <span className="flex items-center gap-1"><FileText className="w-3 h-3" />{video.modules} parts</span>
+                      </div>
+                      {progress > 0 && progress < 100 && (
+                        <div className="mt-3">
+                          <div className="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div className="h-full bg-indigo-500 rounded-full transition-all" style={{ width: `${progress}%` }} />
+                          </div>
+                          <p className="text-[10px] text-slate-400 mt-1">{progress}% complete</p>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-                
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">{video.category}</span>
-                    <div className="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                      <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-                      {video.rating}
-                    </div>
-                  </div>
-                  <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">{video.title}</h4>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{video.instructor}</p>
-                </div>
-              </motion.div>
-            )})}
-          </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
         </div>
-
       </div>
-
-      {/* Floating Ask a Coach Button */}
-      <button onClick={(e) => {
-        const btn = e.currentTarget;
-        btn.classList.add('scale-90');
-        setTimeout(() => btn.classList.remove('scale-90'), 200);
-      }} className="fixed bottom-8 right-8 bg-slate-900 dark:bg-indigo-600 text-white p-4 rounded-full shadow-2xl hover:bg-slate-800 dark:hover:bg-indigo-700 transition-transform hover:scale-105 flex items-center gap-3 z-50">
-        <MessageSquare className="w-6 h-6" />
-        <span className="font-medium pr-2 hidden sm:inline">Ask a Coach</span>
-      </button>
+      <style>{`.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }`}</style>
     </Layout>
   );
 }
