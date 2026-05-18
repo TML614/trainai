@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import LandingPage from './components/LandingPage';
+import AuthPage from './components/AuthPage';
 import IntakeFlow from './components/IntakeFlow';
 import RecommendationPage from './components/RecommendationPage';
 import ResultsSummary from './components/ResultsSummary';
@@ -19,13 +20,14 @@ import RemiTerminal from './components/RemiTerminal';
 import { demoCompanies } from './data/demoCompanies';
 
 export type AppState = {
-  view: 'landing' | 'intake' | 'recommendations' | 'results' | 'booking' | 'checkout' | 'dashboard' | 'training' | 'settings' | 'admin' | 'remi' | 'remi-signals' | 'remi-alerts' | 'remi-watchlists' | 'remi-insights' | 'remi-coaching' | 'onboarding' | 'funding' | 'users';
+  view: 'landing' | 'auth' | 'intake' | 'recommendations' | 'results' | 'booking' | 'checkout' | 'dashboard' | 'training' | 'settings' | 'admin' | 'remi' | 'remi-signals' | 'remi-alerts' | 'remi-watchlists' | 'remi-insights' | 'remi-coaching' | 'onboarding' | 'funding' | 'users';
   companyData: any;
   selectedPackage: any;
   isDemoMode: boolean;
   demoCompanyId?: string;
   role: 'company_admin' | 'team_member' | 'trainer' | 'internal_admin';
   theme: 'light' | 'dark';
+  user: { email: string; name: string; company: string } | null;
 };
 
 export default function App() {
@@ -36,6 +38,7 @@ export default function App() {
     isDemoMode: false,
     role: 'company_admin',
     theme: 'light',
+    user: null,
   });
 
   const navigate = (view: AppState['view']) => setAppState((prev) => ({ ...prev, view }));
@@ -44,11 +47,21 @@ export default function App() {
   const setRole = (role: AppState['role']) => setAppState((prev) => ({ ...prev, role }));
   const toggleTheme = () => setAppState((prev) => ({ ...prev, theme: prev.theme === 'light' ? 'dark' : 'light' }));
 
+  const handleAuth = (user: { email: string; name: string; company: string; role: AppState['role'] }) => {
+    setAppState((prev) => ({
+      ...prev,
+      view: 'dashboard',
+      user: { email: user.email, name: user.name, company: user.company },
+      role: user.role,
+      companyData: { ...prev.companyData, companyName: user.company, userName: user.name },
+    }));
+  };
+
   const startDemoMode = (companyId: string = 'law-firm') => {
     const demoCompany = demoCompanies.find(c => c.id === companyId) || demoCompanies[0];
     setAppState((prev) => ({
       ...prev,
-      view: 'recommendations', // Jump to recommendations to show tailored workflows
+      view: 'recommendations',
       companyData: demoCompany,
       selectedPackage: null,
       isDemoMode: true,
@@ -73,25 +86,33 @@ export default function App() {
           Demo Mode: Sample Company Preview ({appState.companyData.name})
         </div>
       )}
-      
+
       {appState.view === 'landing' && (
-        <LandingPage 
-          onStart={() => navigate('intake')} 
-          onStartDemo={() => startDemoMode()} 
+        <LandingPage
+          onStart={() => navigate('auth')}
+          onStartDemo={() => startDemoMode()}
+          theme={appState.theme}
+          onToggleTheme={toggleTheme}
+        />
+      )}
+      {appState.view === 'auth' && (
+        <AuthPage
+          onAuth={handleAuth}
+          initialMode="signup"
           theme={appState.theme}
           onToggleTheme={toggleTheme}
         />
       )}
       {appState.view === 'intake' && (
-        <IntakeFlow 
+        <IntakeFlow
           onComplete={(data) => {
             updateCompanyData(data);
             navigate('recommendations');
-          }} 
+          }}
         />
       )}
       {appState.view === 'recommendations' && (
-        <RecommendationPage 
+        <RecommendationPage
           companyData={appState.companyData}
           onSelectPackage={(pkg) => {
             selectPackage(pkg);
@@ -100,7 +121,7 @@ export default function App() {
         />
       )}
       {appState.view === 'results' && (
-        <ResultsSummary 
+        <ResultsSummary
           companyData={appState.companyData}
           selectedPackage={appState.selectedPackage}
           onSelectPackage={selectPackage}
@@ -109,13 +130,13 @@ export default function App() {
         />
       )}
       {appState.view === 'booking' && (
-        <BookingSystem 
+        <BookingSystem
           onComplete={() => navigate('checkout')}
           onBack={() => navigate('results')}
         />
       )}
       {appState.view === 'checkout' && (
-        <Checkout 
+        <Checkout
           companyData={appState.companyData}
           selectedPackage={appState.selectedPackage}
           onComplete={() => navigate('dashboard')}
@@ -123,7 +144,7 @@ export default function App() {
         />
       )}
       {appState.view === 'dashboard' && (
-        <Dashboard 
+        <Dashboard
           onNavigate={navigate}
           companyData={appState.companyData}
           selectedPackage={appState.selectedPackage}
@@ -133,7 +154,7 @@ export default function App() {
         />
       )}
       {appState.view === 'training' && (
-        <TrainingPortal 
+        <TrainingPortal
           onNavigate={navigate}
           role={appState.role}
           theme={appState.theme}
@@ -141,7 +162,7 @@ export default function App() {
         />
       )}
       {appState.view === 'settings' && (
-        <Settings 
+        <Settings
           onNavigate={navigate}
           role={appState.role}
           companyData={appState.companyData}
@@ -150,7 +171,7 @@ export default function App() {
         />
       )}
       {appState.view.startsWith('remi') && (
-        <RemiTerminal 
+        <RemiTerminal
           onNavigate={navigate}
           currentView={appState.view}
           role={appState.role}
@@ -159,7 +180,7 @@ export default function App() {
         />
       )}
       {(appState.view === 'admin' || appState.view === 'funding' || appState.view === 'users') && (
-        <AdminPortal 
+        <AdminPortal
           onNavigate={navigate}
           onStartDemo={startDemoMode}
           currentView={appState.view}
@@ -169,7 +190,7 @@ export default function App() {
         />
       )}
       {appState.view === 'onboarding' && (
-        <Dashboard 
+        <Dashboard
           onNavigate={navigate}
           companyData={appState.companyData}
           selectedPackage={appState.selectedPackage}
@@ -180,7 +201,7 @@ export default function App() {
       )}
 
       {appState.isDemoMode && (
-        <DemoModeSwitcher 
+        <DemoModeSwitcher
           currentCompanyId={appState.demoCompanyId}
           onSelectCompany={(company) => startDemoMode(company.id)}
           onJumpToDashboard={() => navigate('dashboard')}
@@ -195,4 +216,3 @@ export default function App() {
     </div>
   );
 }
-

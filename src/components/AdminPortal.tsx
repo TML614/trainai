@@ -18,15 +18,17 @@ import {
   Save,
   Trash2,
   X,
-  ChevronRight
+  ChevronRight,
+  Video
 } from 'lucide-react';
+import AdminVideoUpload from './AdminVideoUpload';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { cn } from '../lib/utils';
 import { AppState } from '../App';
 import { PRICING_TIERS } from '../lib/pricing';
 import { demoCompanies } from '../data/demoCompanies';
 
-type AdminTab = 'pricing' | 'demo' | 'workflows' | 'funding' | 'companies' | 'analytics';
+type AdminTab = 'pricing' | 'demo' | 'workflows' | 'funding' | 'companies' | 'analytics' | 'content';
 
 export default function AdminPortal({ 
   onNavigate, 
@@ -55,6 +57,7 @@ export default function AdminPortal({
 
   const tabs = [
     { id: 'analytics', label: 'Overview', icon: BarChart3 },
+    { id: 'content', label: 'Content Library', icon: Video },
     { id: 'pricing', label: 'Pricing', icon: DollarSign },
     { id: 'demo', label: 'Demo Mode', icon: PlayCircle },
     { id: 'workflows', label: 'Workflows', icon: GitMerge },
@@ -99,6 +102,7 @@ export default function AdminPortal({
         <main className="flex-1 overflow-y-auto bg-slate-50/50 dark:bg-slate-950/50 rounded-r-2xl">
           <div className="max-w-6xl mx-auto p-4 md:p-8">
             {activeTab === 'analytics' && <AnalyticsOverview />}
+            {activeTab === 'content' && <AdminVideoUpload />}
             {activeTab === 'pricing' && <PricingControlPanel />}
             {activeTab === 'demo' && <DemoModeManager onNavigate={onNavigate} onStartDemo={onStartDemo} />}
             {activeTab === 'workflows' && <WorkflowLibrary />}

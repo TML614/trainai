@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { PlayCircle, Clock, Search, Filter, Star, TrendingUp, Users, Award, BookOpen, ArrowLeft, CheckCircle2, Lock, Video, Bot, Zap, BarChart2, FileText } from 'lucide-react';
 import Layout from './Layout';
+import VideoQuiz from './VideoQuiz';
 import { AppState } from '../App';
 import { cn } from '../lib/utils';
 
