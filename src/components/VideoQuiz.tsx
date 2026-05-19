@@ -69,7 +69,7 @@ export default function VideoQuiz({
 }: {
   videoTitle: string;
   videoCategory: string;
-  onComplete: (score: number) => void;
+  onComplete: (score: number, total: number, passed: boolean) => void;
   onSkip: () => void;
 }) {
   const questions = QUIZZES[videoCategory.toLowerCase()] || QUIZZES.default;
@@ -137,7 +137,7 @@ export default function VideoQuiz({
         <div className="flex gap-3 justify-center flex-wrap">
           {passed ? (
             <button
-              onClick={() => onComplete(score)}
+              onClick={() => onComplete(score, questions.length, true)}
               className="flex items-center gap-2 bg-indigo-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-indigo-700 transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -156,7 +156,7 @@ export default function VideoQuiz({
                 Retake Quiz
               </button>
               <button
-                onClick={() => onComplete(score)}
+                onClick={() => onComplete(score, questions.length, false)}
                 className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-6 py-3 rounded-xl font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
               >
                 Continue Anyway

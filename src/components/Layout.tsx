@@ -2,7 +2,7 @@ import React from 'react';
 import { 
   LayoutDashboard, PlayCircle, Settings, LogOut, Menu, X, Download, Calendar, 
   HelpCircle, Moon, Sun, User, BarChart2, DollarSign,
-  Users, Shield, Tv2
+  Users, Shield, Tv2, Award
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { AppState } from '../App';
@@ -58,6 +58,7 @@ export default function Layout({
       items: [
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, show: true },
         { id: 'training', label: 'Video Library', icon: PlayCircle, show: true },
+        { id: 'certificates', label: 'My Certificates', icon: Award, show: true },
         { id: 'booking', label: 'Schedule Session', icon: Calendar, show: role === 'company_admin' },
         { id: 'funding', label: 'Funding', icon: DollarSign, show: role === 'company_admin' },
         { id: 'users', label: 'Team Members', icon: Users, show: role === 'company_admin' },

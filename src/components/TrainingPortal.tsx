@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { PlayCircle, Clock, Search, Filter, Star, TrendingUp, Users, Award, BookOpen, ArrowLeft, CheckCircle2, Lock, Video, Bot, Zap, BarChart2, FileText } from 'lucide-react';
+import { PlayCircle, Clock, Search, Filter, Star, TrendingUp, Users, Award, BookOpen, ArrowLeft, CheckCircle2, Lock, Video, Bot, Zap, BarChart2, FileText, Download } from 'lucide-react';
 import Layout from './Layout';
 import VideoQuiz from './VideoQuiz';
+import AIChatCoach from './AIChatCoach';
+import CertificateCard from './CertificateCard';
 import { AppState } from '../App';
 import { cn } from '../lib/utils';
+import { saveProgress, saveQuizScore, issueCertificate, fetchCertificates, fetchProgress, downloadProgressCSV, type Certificate } from '../lib/api';
 
 const CATEGORIES = ['All', 'Foundations', 'Automation', 'Sales & Marketing', 'Operations', 'Industry-Specific', 'Live Replays'];
 
@@ -118,7 +121,7 @@ const levelColors: Record<string, string> = {
   'All Levels': 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
 };
 
-export default function TrainingPortal({ onNavigate, role = 'company_admin', theme, onToggleTheme }: { onNavigate: (view: AppState['view']) => void, role?: AppState['role'], theme?: AppState['theme'], onToggleTheme?: () => void }) {
+export default function TrainingPortal({ onNavigate, role = 'company_admin', theme, onToggleTheme, user }: { onNavigate: (view: AppState['view']) => void, role?: AppState['role'], theme?: AppState['theme'], onToggleTheme?: () => void, user?: { email: string; name: string; company: string } | null }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedVideo, setSelectedVideo] = useState<any>(null);
   const [isCompleted, setIsCompleted] = useState(false);
@@ -127,8 +130,24 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
   const [videoProgress, setVideoProgress] = useState<Record<number, number>>({});
   const [isPlaying, setIsPlaying] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [earnedCert, setEarnedCert] = useState<Certificate | null>(null);
 
-  React.useEffect(() => {
+  // Load persisted progress from DB
+  useEffect(() => {
+    if (!user?.email) return;
+    fetchProgress(user.email).then(records => {
+      const progressMap: Record<number, number> = {};
+      const completed: number[] = [];
+      records.forEach(r => {
+        progressMap[r.video_id] = r.progress_pct;
+        if (r.completed) completed.push(r.video_id);
+      });
+      setVideoProgress(progressMap);
+      setCompletedVideos(completed);
+    });
+  }, [user?.email]);
+
+  useEffect(() => {
     let interval: NodeJS.Timeout;
     if (isPlaying && selectedVideo && !isCompleted) {
       interval = setInterval(() => {
@@ -138,7 +157,12 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
             setIsPlaying(false);
             return prev;
           }
-          return { ...prev, [selectedVideo.id]: currentProgress + 5 };
+          const next = currentProgress + 5;
+          // Persist progress every 20%
+          if (next % 20 === 0 && user?.email) {
+            saveProgress(user.email, selectedVideo.id, next, false);
+          }
+          return { ...prev, [selectedVideo.id]: next };
         });
       }, 1000);
     }
@@ -156,21 +180,32 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
     setIsPlaying(false);
   };
 
-  const handleQuizComplete = (_score: number) => {
+  const handleQuizComplete = async (score: number, total: number, passed: boolean) => {
     setShowQuiz(false);
     setIsCompleted(true);
     if (selectedVideo && !completedVideos.includes(selectedVideo.id)) {
       setCompletedVideos(prev => [...prev, selectedVideo.id]);
       setVideoProgress(prev => ({ ...prev, [selectedVideo.id]: 100 }));
     }
+    if (user?.email) {
+      await saveProgress(user.email, selectedVideo.id, 100, true);
+      await saveQuizScore(user.email, selectedVideo.id, score, total, passed);
+      if (passed) {
+        const certResult = await issueCertificate(user.email, user.name, user.company, selectedVideo.id, selectedVideo.title);
+        if (certResult.certificate) setEarnedCert(certResult.certificate);
+      }
+    }
   };
 
-  const handleQuizSkip = () => {
+  const handleQuizSkip = async () => {
     setShowQuiz(false);
     setIsCompleted(true);
     if (selectedVideo && !completedVideos.includes(selectedVideo.id)) {
       setCompletedVideos(prev => [...prev, selectedVideo.id]);
       setVideoProgress(prev => ({ ...prev, [selectedVideo.id]: 100 }));
+    }
+    if (user?.email) {
+      await saveProgress(user.email, selectedVideo.id, 100, true);
     }
   };
 
@@ -178,6 +213,7 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
     setIsCompleted(false);
     setShowQuiz(false);
     setSelectedVideo(null);
+    setEarnedCert(null);
   };
 
   if (selectedVideo) {
@@ -196,17 +232,31 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
                 Module Completed!
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 mb-8">
+              <p className="text-slate-600 dark:text-slate-400 mb-6">
                 Great work finishing "{selectedVideo.title}". Your progress has been recorded.
               </p>
+
+              {/* Certificate earned */}
+              {earnedCert && (
+                <div className="mb-6 mx-auto max-w-xs">
+                  <CertificateCard cert={earnedCert} />
+                </div>
+              )}
               
-              <div className="space-y-4 max-w-sm mx-auto">
+              <div className="space-y-3 max-w-sm mx-auto">
                 <button
                   onClick={handleReturnToPortal}
                   className="w-full flex items-center justify-center gap-2 bg-indigo-600 text-white px-6 py-4 rounded-xl font-medium hover:bg-indigo-700 transition-colors shadow-sm"
                 >
                   <PlayCircle className="w-5 h-5" />
                   Continue Learning
+                </button>
+                <button
+                  onClick={() => onNavigate('certificates')}
+                  className="w-full flex items-center justify-center gap-2 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-6 py-4 rounded-xl font-medium hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-colors border border-emerald-200 dark:border-emerald-500/20"
+                >
+                  <Award className="w-5 h-5" />
+                  View My Certificates
                 </button>
                 <button
                   onClick={() => onNavigate('dashboard')}
@@ -335,6 +385,13 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
             </div>
           </div>
         </div>
+
+        {/* AI Coach floating chat */}
+        <AIChatCoach
+          videoTitle={selectedVideo.title}
+          userEmail={user?.email}
+          theme={theme}
+        />
       </Layout>
     );
   }

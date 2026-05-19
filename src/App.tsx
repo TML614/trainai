@@ -17,10 +17,12 @@ import Settings from './components/Settings';
 import DemoModeSwitcher from './components/DemoModeSwitcher';
 import AdminPortal from './components/AdminPortal';
 import RemiTerminal from './components/RemiTerminal';
+import CertificatesPage from './components/CertificatesPage';
 import { demoCompanies } from './data/demoCompanies';
+import { apiSignup } from './lib/api';
 
 export type AppState = {
-  view: 'landing' | 'auth' | 'intake' | 'recommendations' | 'results' | 'booking' | 'checkout' | 'dashboard' | 'training' | 'settings' | 'admin' | 'remi' | 'remi-signals' | 'remi-alerts' | 'remi-watchlists' | 'remi-insights' | 'remi-coaching' | 'onboarding' | 'funding' | 'users';
+  view: 'landing' | 'auth' | 'intake' | 'recommendations' | 'results' | 'booking' | 'checkout' | 'dashboard' | 'training' | 'settings' | 'admin' | 'remi' | 'remi-signals' | 'remi-alerts' | 'remi-watchlists' | 'remi-insights' | 'remi-coaching' | 'onboarding' | 'funding' | 'users' | 'certificates';
   companyData: any;
   selectedPackage: any;
   isDemoMode: boolean;
@@ -48,6 +50,8 @@ export default function App() {
   const toggleTheme = () => setAppState((prev) => ({ ...prev, theme: prev.theme === 'light' ? 'dark' : 'light' }));
 
   const handleAuth = (user: { email: string; name: string; company: string; role: AppState['role'] }) => {
+    // Persist user to DB (fire and forget)
+    apiSignup(user.email, user.name, user.company, user.role).catch(() => {});
     setAppState((prev) => ({
       ...prev,
       view: 'dashboard',
@@ -159,6 +163,16 @@ export default function App() {
           role={appState.role}
           theme={appState.theme}
           onToggleTheme={toggleTheme}
+          user={appState.user}
+        />
+      )}
+      {appState.view === 'certificates' && (
+        <CertificatesPage
+          onNavigate={navigate}
+          role={appState.role}
+          theme={appState.theme}
+          onToggleTheme={toggleTheme}
+          user={appState.user}
         />
       )}
       {appState.view === 'settings' && (
