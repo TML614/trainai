@@ -122,6 +122,7 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedVideo, setSelectedVideo] = useState<any>(null);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [showQuiz, setShowQuiz] = useState(false);
   const [completedVideos, setCompletedVideos] = useState<number[]>([]);
   const [videoProgress, setVideoProgress] = useState<Record<number, number>>({});
   const [isPlaying, setIsPlaying] = useState(false);
@@ -150,17 +151,32 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
     return matchesCategory && matchesSearch;
   });
 
-  const handleComplete = () => {
+  const handleMarkComplete = () => {
+    setShowQuiz(true);
+    setIsPlaying(false);
+  };
+
+  const handleQuizComplete = (_score: number) => {
+    setShowQuiz(false);
     setIsCompleted(true);
     if (selectedVideo && !completedVideos.includes(selectedVideo.id)) {
       setCompletedVideos(prev => [...prev, selectedVideo.id]);
       setVideoProgress(prev => ({ ...prev, [selectedVideo.id]: 100 }));
     }
-    setIsPlaying(false);
+  };
+
+  const handleQuizSkip = () => {
+    setShowQuiz(false);
+    setIsCompleted(true);
+    if (selectedVideo && !completedVideos.includes(selectedVideo.id)) {
+      setCompletedVideos(prev => [...prev, selectedVideo.id]);
+      setVideoProgress(prev => ({ ...prev, [selectedVideo.id]: 100 }));
+    }
   };
 
   const handleReturnToPortal = () => {
     setIsCompleted(false);
+    setShowQuiz(false);
     setSelectedVideo(null);
   };
 
@@ -269,7 +285,7 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
                   <p className="text-slate-400">{selectedVideo.description}</p>
                 </div>
                 <button 
-                  onClick={handleComplete}
+                  onClick={handleMarkComplete}
                   className="flex items-center gap-2 bg-indigo-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-indigo-700 transition-colors"
                 >
                   <CheckCircle2 className="w-5 h-5" />
@@ -304,6 +320,18 @@ export default function TrainingPortal({ onNavigate, role = 'company_admin', the
                   ))}
                 </div>
               </div>
+
+              {/* Quiz Section */}
+              {showQuiz && (
+                <div className="mt-8">
+                  <VideoQuiz
+                    videoTitle={selectedVideo.title}
+                    videoCategory={selectedVideo.category}
+                    onComplete={handleQuizComplete}
+                    onSkip={handleQuizSkip}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
