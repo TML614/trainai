@@ -224,7 +224,7 @@ export default function AIChatCoach({
                   </div>
                   <div className="flex items-center gap-1 mt-2 justify-center">
                     <Sparkles className="w-3 h-3 text-indigo-400" />
-                    <p className="text-[10px] text-slate-400">Powered by GPT-4o mini</p>
+                    <p className="text-[10px] text-slate-400">Powered by Claude</p>
                   </div>
                 </div>
               </>

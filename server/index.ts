@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { query } from './db.js';
-import OpenAI from 'openai';
+import Anthropic from '@anthropic-ai/sdk';
 
 const app = express();
 const PORT = 3001;
@@ -9,11 +9,11 @@ const PORT = 3001;
 app.use(cors({ origin: true }));
 app.use(express.json());
 
-let _openai: OpenAI | null = null;
-function getOpenAI(): OpenAI | null {
-  if (!process.env.OPENAI_API_KEY) return null;
-  if (!_openai) _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-  return _openai;
+let _anthropic: Anthropic | null = null;
+function getAnthropic(): Anthropic | null {
+  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!_anthropic) _anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  return _anthropic;
 }
 
 // ─── AUTH ────────────────────────────────────────────────────────────────────
@@ -204,25 +204,28 @@ ${context ? `Current training context: ${context}` : ''}
 
 Keep responses concise (2-4 sentences), practical, and encouraging. If someone asks about a specific AI tool or workflow, give concrete, actionable advice. Never say you can't help — always provide useful guidance.`;
 
-  const openai = getOpenAI();
-  if (!openai) {
+  const anthropic = getAnthropic();
+  if (!anthropic) {
     return res.json({
-      reply: "The AI coach is not configured yet — add your OpenAI API key to enable this feature. In the meantime, check out the learning checklist and companion workbook for this module!"
+      reply: "The AI coach is not configured yet — add your ANTHROPIC_API_KEY to enable this feature. In the meantime, check out the learning checklist and companion workbook for this module!"
     });
   }
 
   try {
-    const response = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: [
-        { role: 'system', content: systemPrompt },
-        ...messages.slice(-10)
-      ],
-      max_tokens: 300,
-      temperature: 0.7,
+    const response = await anthropic.messages.create({
+      model: 'claude-opus-4-5',
+      max_tokens: 400,
+      system: systemPrompt,
+      messages: messages.slice(-10).map((m: any) => ({
+        role: m.role as 'user' | 'assistant',
+        content: m.content,
+      })),
     });
-    const reply = response.choices[0]?.message?.content || 'I had trouble generating a response. Please try again.';
-    
+
+    const reply = response.content[0]?.type === 'text'
+      ? response.content[0].text
+      : 'I had trouble generating a response. Please try again.';
+
     // Persist message to DB
     if (userEmail) {
       await query(
@@ -230,7 +233,7 @@ Keep responses concise (2-4 sentences), practical, and encouraging. If someone a
         [userEmail, 'assistant', reply]
       ).catch(() => {});
     }
-    
+
     res.json({ reply });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
